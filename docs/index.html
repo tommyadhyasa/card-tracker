@@ -12,6 +12,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:max(10px,env
 h1{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}h1 small{font-size:12px;color:var(--mute);font-weight:400}
 .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
 .chip,select,input[type=search]{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font:inherit;white-space:nowrap}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}.filters select{min-width:0;width:100%;border-radius:10px;white-space:normal;text-overflow:ellipsis}@media(max-width:480px){.filters{grid-template-columns:1fr 1fr}.filters #chars{grid-column:1/-1;order:3}}
 .chip.on{background:var(--acc);color:#000;border-color:var(--acc)}
 input[type=search]{width:100%;border-radius:10px;margin-bottom:8px}select{border-radius:10px}
 .stats{padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
@@ -41,9 +42,7 @@ nav button{flex:1;background:none;border:0;color:var(--mute);padding:14px 0;font
 <header>
  <h1>Card Tracker <small id="upd"></small></h1>
  <div class="acct" id="acct"></div>
- <div class="row" id="games"></div>
- <div class="row" id="langs"></div>
- <div class="row" id="chars"></div>
+ <div class="filters"><select id="games" aria-label="Card game"></select><select id="chars" aria-label="Character"></select><select id="langs" aria-label="Language"></select></div>
  <input type="search" id="q" placeholder="Search name, set, number…">
  <div class="row"><select id="typ"><option value="">Regular + Promo</option><option value="promo">Promo only</option><option value="reg">Regular only</option></select><select id="rar"></select><select id="fin"></select><select id="sort">
   <option value="price-d">Price ↓</option><option value="price-a">Price ↑</option><option value="num">Number</option><option value="chg">Price change</option></select></div>
@@ -142,14 +141,15 @@ const RATE={USD:1,EUR:1.08,JPY:0.0066,IDR:0.000063}; // approximate, only used f
 const usd=c=>(c.price||0)*(RATE[c.currency]||1);
 const money=(p,c)=>p==null?'—':c==='JPY'?'¥'+Math.round(p).toLocaleString():(c==='EUR'?'€':'$')+p.toFixed(2);
 const GN={onepiece:'One Piece',pokemon:'Pokémon'};
+function drop(el,items,key){el.innerHTML=items.map(([v,l])=>`<option value="${v}"${S[key]===v?' selected':''}>${l}</option>`).join('');el.onchange=()=>{S[key]=el.value;if(key==='game')S.char='all';render()}}
 function chips(el,items,key){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(S[key]===v?' on':'');b.textContent=l;b.onclick=()=>{S[key]=v;if(key==='game')S.char='all';render()};el.append(b)})}
 function opts(el,label,vals){const cur=el.value;el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${v}</option>`).join('');el.value=vals.includes(cur)?cur:''}
 function render(){
  const all=DATA.cards;
- chips($('langs'),[['all','All languages'],['EN','English'],['JP','Japanese'],['ID','Indonesian']],'lang');
- chips($('games'),[['all','All games'],...Object.entries(GN)],'game');
+ drop($('langs'),[['all','All languages'],['EN','English'],['JP','Japanese'],['ID','Indonesian']],'lang');
+ drop($('games'),[['all','All card games'],...Object.entries(GN)],'game');
  const chs=[...new Set(all.filter(c=>S.game==='all'||c.game===S.game).map(c=>c.character))];
- chips($('chars'),[['all','All characters'],...chs.map(c=>[c,c])],'char');
+ drop($('chars'),[['all','All characters'],...chs.map(c=>[c,c])],'char');
  let base=all.filter(c=>(S.game==='all'||c.game===S.game)&&(S.char==='all'||c.character===S.char)&&(S.lang==='all'||c.lang===S.lang));
  opts($('rar'),'Rarity',[...new Set(base.map(c=>c.rarity))].sort());
  opts($('fin'),'Finish',[...new Set(base.map(c=>c.finish))].sort());
