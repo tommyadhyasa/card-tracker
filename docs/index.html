@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Card Tracker</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<meta name="theme-color" content="#14151a"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d0e13"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#14151a;--panel:#1f2128;--line:#2c2f39;--text:#eceef3;--mute:#9298a8;--acc:#f5b942;--ok:#3ecf8e;--bad:#ef6a6a}
 @media(prefers-color-scheme:light){:root{--bg:#f4f5f8;--panel:#fff;--line:#dfe2ea;--text:#1a1c23;--mute:#667;--acc:#c98a0a;--ok:#14975a;--bad:#d44}}
@@ -38,9 +38,53 @@ nav button{flex:1;background:none;border:0;color:var(--mute);padding:14px 0;font
 .tag.psa{border-color:var(--acc);color:var(--acc);font-weight:700}.modal .chk{display:flex;align-items:center;gap:8px}.modal .chk input{width:auto}.modal .pay[hidden]{display:none}.modal .mu{color:var(--mute);font-size:13px}.modal .pay{display:flex;gap:8px}.modal .pay input{flex:1;min-width:0}.modal select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
 .empty{text-align:center;color:var(--mute);padding:40px 16px}
 .sum{padding:0 16px 8px;color:var(--mute);font-size:13px}
+
+/* ---- refined look ---- */
+:root{--bg:#0d0e13;--panel:#161822;--panel2:#1d2030;--line:#262a3a;--text:#f0f2f8;--mute:#8d93a7;--acc:#f5b942;--acc2:#ff8a4c;--ok:#34d399;--bad:#f87171;--shadow:0 6px 20px #0007}
+@media(prefers-color-scheme:light){:root{--bg:#f3f4f9;--panel:#fff;--panel2:#f0f2f8;--line:#e0e3ee;--text:#171a24;--mute:#6a7186;--acc:#d9890a;--acc2:#e8622a;--ok:#0f9f6e;--bad:#dc4a4a;--shadow:0 6px 20px #2a3a6a1a}}
+body{background:radial-gradient(900px 400px at 50% -120px,color-mix(in srgb,var(--acc) 14%,transparent),transparent),var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;max-width:1200px;margin:0 auto}
+header{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-bottom:10px}
+h1{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}.logo{display:flex;align-items:center;gap:9px;font-weight:800}.logo i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));font-size:17px;box-shadow:0 3px 10px #f5b94244}
+h1 small{background:var(--panel2);border-radius:999px;padding:3px 9px}
+.acct{margin:0 0 10px}.acct button{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1204;border:0;font-weight:700;border-radius:999px;padding:6px 14px}
+.acct #so{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+select,input[type=search]{border-radius:12px;padding:10px 12px;background-color:var(--panel);border:1px solid var(--line);font-size:14px;transition:border-color .15s,box-shadow .15s}
+select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238d93a7' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+select:focus,input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.filters select{font-weight:600}.filters #games{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.row select{flex:1 0 auto}
+.stats{padding:14px 16px 10px;gap:10px}
+.stat{border-radius:16px;padding:12px 14px;background:linear-gradient(160deg,var(--panel),var(--panel2));box-shadow:var(--shadow)}
+.stat b{font-size:21px;letter-spacing:-.02em;margin-bottom:2px}.stat span{text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;font-weight:600}
+.bar{height:8px;border-radius:99px}.bar i{background:linear-gradient(90deg,var(--ok),var(--acc));border-radius:99px;transition:width .4s}
+.sum{font-size:12.5px;padding-bottom:10px}
+.grid{gap:14px;grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+.card{border-radius:16px;background:var(--panel);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}}
+.card:active{transform:scale(.98)}
+.card img{aspect-ratio:5/7;background:linear-gradient(135deg,var(--panel2),var(--line))}
+.card:not(.own) img{filter:grayscale(1) opacity(.5)}
+.card.own{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok),0 8px 24px color-mix(in srgb,var(--ok) 22%,transparent)}
+.tick{top:8px;right:8px;width:28px;height:28px;background:#000a;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:15px}
+.own .tick{background:var(--ok)}
+.info{padding:10px 11px 12px}.info .n{font-size:13.5px}.info .m{margin-top:3px}
+.tag{border:0;background:var(--panel2);border-radius:6px;padding:1px 6px;margin:0 3px 3px 0;font-size:10.5px;font-weight:600;color:var(--mute)}
+.tag.psa{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1204}
+.price{font-size:15px;margin-top:5px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.price small{-webkit-text-fill-color:initial}
+nav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 24px));border:1px solid var(--line);border-radius:999px;padding:5px;background:color-mix(in srgb,var(--panel) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow);z-index:8}
+nav button{border-radius:999px;padding:9px 0;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1}nav button i{font-style:normal;font-size:15px}
+nav button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1204}
+#savebar{bottom:calc(76px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 24px));border-radius:16px;border:1px solid var(--acc);box-shadow:var(--shadow)}
+#savebar .go,.modal .go{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1204}
+.modal{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.modal form{border-radius:20px;box-shadow:var(--shadow);max-width:360px}
+.modal input,.modal select{border-radius:12px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:12px;padding:11px;font:inherit;font-weight:600;cursor:pointer}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.empty{padding:60px 16px;font-size:15px}
 </style></head><body>
 <header>
- <h1>Card Tracker <small id="upd"></small></h1>
+ <h1><span class="logo"><i>🃏</i>Card Tracker</span> <small id="upd"></small></h1>
  <div class="acct" id="acct"></div>
  <div class="filters"><select id="games" aria-label="Card game"></select><select id="chars" aria-label="Character"></select><select id="langs" aria-label="Language"></select></div>
  <input type="search" id="q" placeholder="Search name, set, number…">
@@ -51,7 +95,7 @@ nav button{flex:1;background:none;border:0;color:var(--mute);padding:14px 0;font
 <div class="sum" id="sum"></div>
 <div class="grid" id="grid"></div>
 <div id="savebar" hidden><span id="sbtxt"></span><button id="sbx">Discard</button><button id="sbs" class="go">Save</button></div>
-<nav><button data-v="all" class="on">All</button><button data-v="need">Need to buy</button><button data-v="own">Owned</button></nav>
+<nav><button data-v="all" class="on"><i>▦</i>All</button><button data-v="need"><i>🛒</i>Need</button><button data-v="own"><i>✓</i>Owned</button></nav>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -128,12 +172,13 @@ function acct(){const a=$('acct');
  if($('so'))$('so').onclick=()=>{const out=async m=>{await sb.auth.signOut();owned={};paid={};cloud=null;cloudPaid={};save();saveBase();m&&m.remove();render()};dirty()?dialog('<b>Log out with unsaved changes?</b><div>Unsaved changes on this device will be lost.</div>',out):out()};
  if($('li'))$('li').onclick=loginForm}
 function loginForm(){const m=document.createElement('div');m.className='modal';
- m.innerHTML='<form><b>Log in / Sign up</b><input type="email" id="em" placeholder="Email" autocomplete="email" required><input type="password" id="pw" placeholder="Password (6+ chars)" autocomplete="current-password" required minlength="6"><div class="err" id="er"></div><button class="go" id="in">Log in</button><button type="button" class="lnk" id="su">Create account</button><button type="button" class="lnk" id="cx">Cancel</button></form>';
+ m.innerHTML='<form><b>Log in / Sign up</b><button type="button" class="gbtn" id="gg"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><div class="or"><span>or use email</span></div><input type="email" id="em" placeholder="Email" autocomplete="email" required><input type="password" id="pw" placeholder="Password (6+ chars)" autocomplete="current-password" required minlength="6"><div class="err" id="er"></div><button class="go" id="in">Log in</button><button type="button" class="lnk" id="su">Create account</button><button type="button" class="lnk" id="cx">Cancel</button></form>';
  document.body.append(m);const er=m.querySelector('#er');
  const run=async up=>{const c={email:m.querySelector('#em').value,password:m.querySelector('#pw').value};
   const {data,error}=await(up?sb.auth.signUp(c):sb.auth.signInWithPassword(c));
   if(error)return er.textContent=error.message;
   if(up&&!data.session)return er.textContent='Check your email to confirm, then log in.';m.remove()};
+ m.querySelector('#gg').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)er.textContent=error.message};
  m.querySelector('form').onsubmit=e=>{e.preventDefault();run(false)};m.querySelector('#su').onclick=()=>run(true);m.querySelector('#cx').onclick=()=>m.remove()}
 if(sb)sb.auth.onAuthStateChange((ev,s)=>{user=s?s.user:null;acct();if(user&&DATA&&['INITIAL_SESSION','SIGNED_IN'].includes(ev))pull()});
 const S={game:'all',char:'all',lang:'all',view:'all'};let DATA=null;
@@ -148,7 +193,7 @@ function render(){
  const all=DATA.cards;
  drop($('langs'),[['all','All languages'],['EN','English'],['JP','Japanese'],['ID','Indonesian']],'lang');
  drop($('games'),[['all','All card games'],...Object.entries(GN)],'game');
- const chs=[...new Set(all.filter(c=>S.game==='all'||c.game===S.game).map(c=>c.character))];
+ const chs=[...new Set(all.filter(c=>S.game==='all'||c.game===S.game).map(c=>c.character))].sort((a,b)=>a.localeCompare(b));
  drop($('chars'),[['all','All characters'],...chs.map(c=>[c,c])],'char');
  let base=all.filter(c=>(S.game==='all'||c.game===S.game)&&(S.char==='all'||c.character===S.char)&&(S.lang==='all'||c.lang===S.lang));
  opts($('rar'),'Rarity',[...new Set(base.map(c=>c.rarity))].sort());
@@ -157,7 +202,7 @@ function render(){
  base=base.filter(c=>(!$('typ').value||($('typ').value==='promo')===c.promo)&&(!$('rar').value||c.rarity===$('rar').value)&&(!$('fin').value||c.finish===$('fin').value)&&(!q||(c.name+c.set+c.number+c.rarity).toLowerCase().includes(q)));
  const own=base.filter(c=>owned[c.id]),need=base.filter(c=>!owned[c.id]);
  const sum=a=>a.reduce((t,c)=>t+usd(c),0);
- $('stats').innerHTML=`<div class="stat"><b>${own.length}/${base.length}</b><span>Owned</span></div><div class="stat"><b>~$${sum(own).toFixed(0)}</b><span>Collection value</span></div><div class="stat"><b>~$${sum(need).toFixed(0)}</b><span>To complete</span></div>${spentStat(own)}`;
+ $('stats').innerHTML=`<div class="stat"><b>${own.length}/${base.length}</b><span>Owned</span></div><div class="stat"><b>~$${sum(own).toFixed(0)}</b><span>Collection value</span></div>${spentStat(own)}`;
  $('pb').style.width=(base.length?own.length/base.length*100:0)+'%';
  let list=S.view==='own'?own:S.view==='need'?need:base;
  const so=$('sort').value,chg=c=>c.prev_price&&c.price?c.price-c.prev_price:0;

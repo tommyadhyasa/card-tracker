@@ -1,38 +1,107 @@
 {
   "onepiece": [
-    "Yamato",
     "Boa Hancock",
+    "Brook",
+    "Carrot",
+    "Charlotte Linlin",
+    "Charlotte Pudding",
+    "Franky",
+    "Jinbe",
+    "Kalifa",
+    "Kikunojo",
+    "Monkey D. Luffy",
+    "Nami",
+    "Nefeltari Vivi",
     "Nico Robin",
+    "Perona",
+    "Roronoa Zoro",
+    "Sanji",
     "Shirahoshi",
+    "Tashigi",
+    "Tony Tony Chopper",
     "Ulti",
+    "Usopp",
     "Vinsmoke Reiju",
-    "Nami"
+    "Yamato"
   ],
   "onepiece_aliases": {
-    "My name is Shirahoshi!!": "Shirahoshi"
+    "Charlotte Pudding!!": "Charlotte Pudding",
+    "Monkey.D.Luffy": "Monkey D. Luffy",
+    "My name is Shirahoshi!!": "Shirahoshi",
+    "Tony Tony.Chopper": "Tony Tony Chopper",
+    "Vinsmoke Sanji": "Sanji"
   },
   "onepiece_jp": {
-    "Yamato": [
-      "ヤマト"
-    ],
     "Boa Hancock": [
       "ボア・ハンコック"
     ],
+    "Brook": [
+      "ブルック"
+    ],
+    "Carrot": [
+      "キャロット"
+    ],
+    "Charlotte Linlin": [
+      "シャーロット・リンリン"
+    ],
+    "Charlotte Pudding": [
+      "シャーロット・プリン"
+    ],
+    "Franky": [
+      "フランキー"
+    ],
+    "Jinbe": [
+      "ジンベエ"
+    ],
+    "Kalifa": [
+      "カリファ"
+    ],
+    "Kikunojo": [
+      "菊之丞"
+    ],
+    "Monkey D. Luffy": [
+      "モンキー・D・ルフィ"
+    ],
+    "Nami": [
+      "ナミ"
+    ],
+    "Nefeltari Vivi": [
+      "ネフェルタリ・ビビ"
+    ],
     "Nico Robin": [
       "ニコ・ロビン"
+    ],
+    "Perona": [
+      "ペローナ"
+    ],
+    "Roronoa Zoro": [
+      "ロロノア・ゾロ"
+    ],
+    "Sanji": [
+      "サンジ",
+      "ヴィンスモーク・サンジ"
     ],
     "Shirahoshi": [
       "しらほし",
       "しらほしと申します!!"
     ],
+    "Tashigi": [
+      "たしぎ"
+    ],
+    "Tony Tony Chopper": [
+      "トニートニー・チョッパー"
+    ],
     "Ulti": [
       "うるティ"
+    ],
+    "Usopp": [
+      "ウソップ"
     ],
     "Vinsmoke Reiju": [
       "ヴィンスモーク・レイジュ"
     ],
-    "Nami": [
-      "ナミ"
+    "Yamato": [
+      "ヤマト"
     ]
   },
   "pokemon": [
@@ -79,6 +148,33 @@
     ],
     "Ulti": [
       "ウルティ"
+    ],
+    "Monkey D. Luffy": [
+      "Luffy",
+      "ルフィ"
+    ],
+    "Roronoa Zoro": [
+      "Zoro",
+      "ゾロ"
+    ],
+    "Tony Tony Chopper": [
+      "Chopper",
+      "チョッパー"
+    ],
+    "Nefeltari Vivi": [
+      "Vivi",
+      "ビビ"
+    ],
+    "Charlotte Pudding": [
+      "Pudding",
+      "プリン"
+    ],
+    "Charlotte Linlin": [
+      "Linlin",
+      "リンリン"
+    ],
+    "Kikunojo": [
+      "菊之丞"
     ]
   }
 }
